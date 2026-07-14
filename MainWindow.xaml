@@ -1,0 +1,101 @@
+<Window x:Class="BackupAT.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BackupAT — Backup Automático"
+        Width="720" Height="550"
+        MinWidth="520" MinHeight="450"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Content="📁" FontSize="16" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            <Label Grid.Column="1" Content="Pastas Origem:" VerticalAlignment="Top" FontWeight="SemiBold" Margin="0,4,0,0"/>
+            <ListBox Grid.Column="2" x:Name="listBoxOrigens" Height="80" Margin="0,0,6,0"
+                     BorderThickness="1" FontSize="12"/>
+            <StackPanel Grid.Column="3" VerticalAlignment="Top">
+                <Button Content="Adicionar" Margin="0,0,0,4" Padding="8,3"
+                        Click="AdicionarOrigem" Cursor="Hand" MinWidth="75"/>
+                <Button Content="Remover" Padding="8,3"
+                        Click="RemoverOrigem" Cursor="Hand" MinWidth="75"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="34"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Content="💾" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Label Grid.Column="1" Content="Pasta Destino:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBox Grid.Column="2" x:Name="txtDestino" VerticalAlignment="Center" Padding="6,4"/>
+            <Button Grid.Column="3" Content="..." Width="30" Height="26" Margin="4,0,0,0"
+                    Click="SelecionarDestino" Cursor="Hand" FontWeight="Bold"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Content="⏱" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Label Grid.Column="1" Content="Intervalo (min):" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBox Grid.Column="2" x:Name="txtIntervalo" Text="1" VerticalAlignment="Center"
+                     Padding="6,4" HorizontalContentAlignment="Center"/>
+            <Button Grid.Column="4" x:Name="btnIniciar" Content="Iniciar" Height="30" MinWidth="90"
+                    Click="IniciarBackup"
+                    Background="#1565C0" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+        </Grid>
+
+        <ListView Grid.Row="3" x:Name="listViewLog" Margin="0,0,0,8"
+                  BorderThickness="1"
+                  FontFamily="Consolas" FontSize="12">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Hora" Width="70" DisplayMemberBinding="{Binding Hora}"/>
+                    <GridViewColumn Header="Arquivo" Width="420" DisplayMemberBinding="{Binding Arquivo}"/>
+                    <GridViewColumn Header="Status" Width="160" DisplayMemberBinding="{Binding Status}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <CheckBox Grid.Column="0" x:Name="chkIniciarComWindows"
+                      Content="Iniciar com Windows" VerticalAlignment="Center"
+                      Checked="StartupChecked" Unchecked="StartupUnchecked"
+                      Margin="0,0,12,0"/>
+            <Button Grid.Column="2" Content="Salvar Config..." Margin="4,0" Padding="10,5"
+                    Click="SalvarConfig" Cursor="Hand"/>
+            <Button Grid.Column="3" Content="Abrir Config..." Margin="4,0" Padding="10,5"
+                    Click="AbrirConfig" Cursor="Hand"/>
+            <Button Grid.Column="4" Content="Sair" Margin="6,0,0,0" Padding="10,5"
+                    Click="Sair" Cursor="Hand"/>
+        </Grid>
+    </Grid>
+</Window>
